@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <meta name="description" content="백엔드 AI 애플리케이션 엔지니어링 실습용 사주 서비스" />
+    <title>AI Saju Lab</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">命</span>
+        <div>
+          <p>BACKEND AI APPLICATION ENGINEERING</p>
+          <h1>AI Saju Lab</h1>
+        </div>
+      </div>
+      <span id="server-status" class="server-status">서버 확인 중</span>
+    </header>
+
+    <main>
+      <section class="notice">
+        <strong>교육용 AI 서비스</strong>
+        <p>모든 생년월일과 profile은 합성 데이터이며, AI 답변은 실제 미래나 의사결정을 보장하지 않습니다.</p>
+        <span>FICTIONAL PROFILE</span>
+      </section>
+
+      <section class="workspace">
+        <aside class="profile-panel">
+          <p class="eyebrow">PROFILE 01</p>
+          <h2>윤아 A</h2>
+          <span class="fictional">FICTIONAL</span>
+          <dl>
+            <div><dt>생년월일</dt><dd>1993.08.17</dd></div>
+            <div><dt>출생 시간</dt><dd>14:30</dd></div>
+            <div><dt>기준 지역</dt><dd>Asia/Seoul</dd></div>
+          </dl>
+          <a href="/docs">API 구조 보기</a>
+        </aside>
+
+        <section class="chat-panel">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">FIRST AI RESPONSE</p>
+              <h2>어떤 운세가 궁금한가요?</h2>
+            </div>
+            <span id="ai-state" class="ai-state">STARTER</span>
+          </div>
+
+          <div class="topic-list" aria-label="질문 주제">
+            <button type="button" class="topic active" data-topic="결혼운">결혼운</button>
+            <button type="button" class="topic" data-topic="재물운">재물운</button>
+            <button type="button" class="topic" data-topic="자녀운">자녀운</button>
+            <button type="button" class="topic" data-topic="직업운">직업운</button>
+          </div>
+
+          <div id="conversation" class="conversation" aria-live="polite">
+            <div class="empty-state">
+              <strong>첫 Claude 응답을 구현해보세요</strong>
+              <p>현재 서버와 화면은 준비됐고, <code>POST /api/chat</code>만 아직 구현되지 않았습니다.</p>
+            </div>
+          </div>
+
+          <form id="chat-form" class="composer">
+            <label for="question">질문</label>
+            <div class="input-row">
+              <input
+                id="question"
+                name="question"
+                maxlength="300"
+                value="올해 결혼을 진지하게 생각해도 좋은 시기인가요?"
+                required
+              />
+              <button type="submit">질문하기</button>
+            </div>
+          </form>
+        </section>
+      </section>
+    </main>
+
+    <script src="/app.js" defer></script>
+  </body>
+</html>
+

@@ -1,0 +1,57 @@
+# AI Saju Agent Workshop
+
+기존 Express 백엔드에 Claude Messages API, Tool Calling과 Agent loop를 순서대로 추가하는 실습 프로젝트다. `main` 브랜치는 첫 Claude 응답을 구현하기 전의 starter 상태다.
+
+## 1. 저장소 받기
+
+```bash
+git clone https://github.com/devbrother2024/ai-saju-agent-workshop.git
+cd ai-saju-agent-workshop
+```
+
+## 2. 실행 준비
+
+```bash
+nvm use
+npm install
+cp .env.example .env
+npm run dev
+```
+
+브라우저에서 아래 주소를 연다.
+
+- 애플리케이션: http://localhost:4173
+- Health check: http://localhost:4173/health
+- API 안내: http://localhost:4173/docs
+
+Starter 화면은 정상 실행되지만 `POST /api/chat`은 아직 `501 AI_FEATURE_NOT_IMPLEMENTED`를 반환한다.
+
+## 3. 첫 실습
+
+강의자료에서 제공하는 `Prompt 01 · First AI Response` Gist를 Claude Code에 입력한다. Prompt 적용 후 `.env`에 강사가 안내한 API Key를 넣고 서버를 다시 실행한다.
+
+```dotenv
+PORT=4173
+CLAUDE_MODEL=claude-sonnet-5
+ANTHROPIC_API_KEY=your-key
+```
+
+`.env`는 Git에 포함하지 않고 화면, Prompt, 로그에 값을 노출하지 않는다.
+
+## 프로젝트 구조
+
+```text
+public/
+  index.html        # 사주 질문 화면
+  app.js            # 브라우저 요청과 응답 렌더링
+  styles.css        # 화면 스타일
+src/
+  app.ts            # Express route와 정적 파일 제공
+  config.ts         # 서버·Claude 환경 설정
+  server.ts         # 애플리케이션 시작점
+  fixtures/
+    fictional-profiles.ts  # 교육용 합성 profile
+```
+
+정상 실습에서는 현재 브랜치에서 계속 작업한다. `checkpoint/first-ai-response` 브랜치는 강사의 비교·복구용이며 매 실습마다 전환하지 않는다.
+
