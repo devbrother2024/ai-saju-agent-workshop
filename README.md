@@ -28,7 +28,9 @@ Starter 화면은 정상 실행되지만 `POST /api/chat`은 아직 `501 AI_FEAT
 
 ## 3. 첫 실습
 
-강의자료에서 제공하는 `Prompt 01 · First AI Response` Gist를 Claude Code에 입력한다. Prompt 적용 후 `.env`에 강사가 안내한 API Key를 넣고 서버를 다시 실행한다.
+[Prompt 01 · 첫 AI 응답 만들기](prompts/01-first-ai-response.md)를 열어 전체 내용을 Claude Code에 입력한다. 한 번에 같은 코드가 나오지 않아도 괜찮다. 브라우저에서 답이 나오도록 Claude Code와 대화하며 수정하는 과정까지가 실습이다.
+
+Prompt 적용 후 `.env`에 강사가 안내한 API Key를 넣고 서버를 다시 실행한다.
 
 ```dotenv
 PORT=4173
@@ -54,4 +56,3 @@ src/
 ```
 
 정상 실습에서는 현재 브랜치에서 계속 작업한다. `checkpoint/first-ai-response` 브랜치는 강사의 비교·복구용이며 매 실습마다 전환하지 않는다.
-
