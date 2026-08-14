@@ -2,6 +2,16 @@
 
 기존 Express 백엔드에 Claude Messages API, Tool Calling과 Agent loop를 순서대로 추가하는 실습 프로젝트다. `main` 브랜치는 첫 Claude 응답을 구현하기 전의 starter 상태다.
 
+## 0. 준비물
+
+강의 시작 전에 아래가 설치되어 있어야 한다. 설치는 사전 개발환경 가이드를 따른다.
+
+| 도구 | 용도 | 확인 |
+|---|---|---|
+| **bun** | 이 프로젝트의 패키지 매니저이자 런타임 | `bun --version` |
+| Node.js | Claude Code 실행용 (이 프로젝트가 직접 쓰지는 않는다) | `node --version` |
+| Git | 저장소 받기 | `git --version` |
+
 ## 1. 저장소 받기
 
 ```bash
@@ -12,7 +22,6 @@ cd ai-saju-agent-workshop
 ## 2. 실행 준비
 
 ```bash
-nvm use
 bun install
 cp .env.example .env
 bun run dev
