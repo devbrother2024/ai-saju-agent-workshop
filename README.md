@@ -35,7 +35,35 @@ bun run dev
 
 Starter 화면은 정상 실행되지만 `POST /api/chat`은 아직 `501 AI_FEATURE_NOT_IMPLEMENTED`를 반환한다.
 
-## 3. 첫 실습
+## 3. 계산 엔진 먼저 보기
+
+이 프로젝트에는 사주를 계산하는 결정론적 엔진이 이미 들어 있다. **LLM은 이 값을 만들지 않는다.** 무엇을 만드는지 먼저 확인한다.
+
+```bash
+bun run chart
+```
+
+profile을 바꾸거나 임의의 날짜를 넣어볼 수도 있다.
+
+```bash
+bun run chart fictional-hyerim
+```
+
+```bash
+bun run chart 2000-02-03 12:00
+```
+
+`fictional-hyerim`은 1985-01-20생인데 년주가 **갑자**(1984년 간지)로 나온다. 사주에서 해가 바뀌는 기준이 1월 1일이 아니라 입춘이기 때문이다. `2000-02-03`과 `2000-02-10`을 비교하면 그 경계가 보인다.
+
+이렇게 규칙이 확정적이고 틀리면 안 되는 계산은 모델이 아니라 코드가 맡는다. 실습 내내 유지되는 경계다.
+
+```bash
+bun test
+```
+
+엔진의 골든 케이스 테스트다. API 키 없이 돌아간다.
+
+## 4. 첫 실습
 
 [Prompt 01 · 첫 AI 응답 만들기](prompts/01-first-ai-response.md)를 열어 전체 내용을 Claude Code에 입력한다. 한 번에 같은 코드가 나오지 않아도 괜찮다. 브라우저에서 답이 나오도록 Claude Code와 대화하며 수정하는 과정까지가 실습이다.
 
@@ -60,8 +88,15 @@ src/
   app.ts            # Express route와 정적 파일 제공
   config.ts         # 서버·Claude 환경 설정
   server.ts         # 애플리케이션 시작점
+  domain/           # 결정론 영역 — LLM이 관여하지 않는다
+    saju-engine.ts        # 사주 계산
+    saju-engine.test.ts   # 골든 케이스 테스트
   fixtures/
-    fictional-profiles.ts  # 교육용 합성 profile
+    fictional-profiles.ts # 교육용 합성 profile
+scripts/
+  show-chart.ts     # 엔진 출력 확인용
 ```
+
+`src/domain/`은 같은 입력이면 언제나 같은 결과를 내는 영역이다. 모델이 관여하는 코드와 섞지 않는다.
 
 정상 실습에서는 현재 브랜치에서 계속 작업한다. `checkpoint/first-ai-response` 브랜치는 강사의 비교·복구용이며 매 실습마다 전환하지 않는다.
