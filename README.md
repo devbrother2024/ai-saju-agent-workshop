@@ -13,9 +13,9 @@ cd ai-saju-agent-workshop
 
 ```bash
 nvm use
-npm install
+bun install
 cp .env.example .env
-npm run dev
+bun run dev
 ```
 
 브라우저에서 아래 주소를 연다.

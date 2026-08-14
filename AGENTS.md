@@ -15,7 +15,7 @@
 
 ## 검증
 
-- 변경 후 `npm run typecheck`와 `npm test`를 실행한다.
+- 변경 후 `bun run typecheck`와 `bun test`를 실행한다.
 - 결정론적으로 판정할 수 있는 동작은 테스트로 확인한다. 모델 응답 품질은 테스트가 아니라 eval로 다룬다.
 
 ## 단계별 범위

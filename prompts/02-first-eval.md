@@ -12,7 +12,7 @@
 - 케이스마다 통과율을 계산하고 `PASS`(전부 통과) / `FAIL`(전부 실패) / `FLAKY`(일부만 통과)로 판정한다.
 - 실패한 검사의 이름을 함께 출력한다.
 - 결과를 표로 출력한다.
-- `npm run eval`로 실행한다.
+- `bun run eval`로 실행한다.
 
 ## 파일 구성
 
@@ -40,8 +40,8 @@
 ## 실행과 확인
 
 ```bash
-npm run dev      # 다른 터미널에서 서버를 켜 둔다
-npm run eval
+bun run dev      # 다른 터미널에서 서버를 켜 둔다
+bun run eval
 ```
 
 출력 예시:
@@ -67,4 +67,4 @@ npm run eval
 - 케이스를 통과시키려고 검사 기준을 느슨하게 바꾸지 마. 기준은 고정하고 구현을 고친다.
 - Tool Calling, Agent loop, MCP, RAG는 아직 추가하지 마.
 
-구현이 끝나면 변경한 파일과 `npm run eval` 실행 결과 표를 알려줘.
+구현이 끝나면 변경한 파일과 `bun run eval` 실행 결과 표를 알려줘.
