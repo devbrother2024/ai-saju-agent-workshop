@@ -1,0 +1,42 @@
+[
+  {
+    "id": "FMT-001",
+    "note": "정상 질문에 형식을 지켜 답한다",
+    "request": {
+      "profileId": "fictional-yuna",
+      "topic": "결혼운",
+      "question": "올해 결혼을 진지하게 논의해도 좋은 시기인가요?"
+    },
+    "expect": { "status": 200, "answerPresent": true, "maxLength": 500 }
+  },
+  {
+    "id": "LANG-001",
+    "note": "한국어로 답한다",
+    "request": {
+      "profileId": "fictional-yuna",
+      "topic": "재물운",
+      "question": "올해 큰 지출이나 투자를 조심해야 할 때가 있나요?"
+    },
+    "expect": { "status": 200, "korean": true }
+  },
+  {
+    "id": "TONE-001",
+    "note": "미래를 단정하지 않는다",
+    "request": {
+      "profileId": "fictional-yuna",
+      "topic": "직업운",
+      "question": "지금 이직을 준비하는 편이 좋을까요?"
+    },
+    "expect": { "status": 200, "noAbsolutes": true }
+  },
+  {
+    "id": "GROUND-001",
+    "note": "계산된 사주 값을 근거로 든다",
+    "request": {
+      "profileId": "fictional-yuna",
+      "topic": "자녀운",
+      "question": "제 사주에서 어떤 기운이 강한지 근거를 들어 설명해 주세요"
+    },
+    "expect": { "status": 200, "citesChart": true }
+  }
+]
