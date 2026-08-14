@@ -34,7 +34,7 @@ Prompt 적용 후 `.env`에 강사가 안내한 API Key를 넣고 서버를 다�
 
 ```dotenv
 PORT=4173
-CLAUDE_MODEL=claude-sonnet-5
+CLAUDE_MODEL=claude-haiku-4-5-20251001
 ANTHROPIC_API_KEY=your-key
 ```
 
