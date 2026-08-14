@@ -32,7 +32,18 @@ const chart = calculateSajuChart(birthDate, birthTime);
 console.log(`\n${label} · ${birthDate} ${birthTime}\n`);
 console.log(`  네 기둥   ${chart.pillars.year} ${chart.pillars.month} ${chart.pillars.day} ${chart.pillars.hour}`);
 console.log(`  일간      ${chart.dayMaster}`);
-console.log(`  오행      ${Object.entries(chart.elementCounts).map(([k, v]) => `${k} ${v}`).join(" · ")}`);
+const elementLabel: Record<string, string> = {
+  wood: "목",
+  fire: "화",
+  earth: "토",
+  metal: "금",
+  water: "수"
+};
+console.log(
+  `  오행      ${Object.entries(chart.elementCounts)
+    .map(([key, count]) => `${elementLabel[key]} ${count}`)
+    .join(" · ")}`
+);
 console.log(`  십신      년 ${chart.tenGods.year} · 월 ${chart.tenGods.month} · 시 ${chart.tenGods.hour}`);
 
 console.log(`\n  해석 근거로 쓸 fact (${chart.facts.length}개)`);
